@@ -1,6 +1,4 @@
-import logo from "./logo.svg";
 import "./App.css";
-import Card from "./features/auth/components/card";
 import Login from "./features/auth/pages/login";
 import Signup from "./features/auth/pages/signup";
 import { Route, Routes } from "react-router-dom";

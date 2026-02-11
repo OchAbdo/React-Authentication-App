@@ -1,14 +1,22 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import AuthApi from "../../../api/authapi";
 
 function Card() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
+    try{
+      const r = await AuthApi.login({email,password})
+      console.log(r.data);
+      
+    }catch(err){
+      console.log(err);
+      
+    }
 
-    console.log(email ," ", password);
   };
 
   return (

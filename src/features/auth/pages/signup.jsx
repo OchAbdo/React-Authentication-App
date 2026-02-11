@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import AuthApi from "../../../api/authapi";
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -42,7 +43,7 @@ export default function Signup() {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const validationErrors = validate();
@@ -50,6 +51,14 @@ export default function Signup() {
       setErrors(validationErrors);
     } else {
       console.log("Form submitted:", formData);
+    }
+
+    try{
+        const r = await AuthApi.register(formData)
+        console.log("sucess");
+        
+    }catch(error) {
+        console.log("faild");
     }
   };
 
