@@ -1,43 +1,20 @@
 import { useState } from "react";
-
+import { Link } from "react-router-dom";
 
 function Card() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  /* const handleLogin = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
-    try {
-      const res = await AuthApi.login({ email, password });
-      const token = res.data.access_token;
-      localStorage.setItem("token", token);
-      localStorage.setItem("role", jwtDecode(token).role);
-      localStorage.setItem("cliniquenom", jwtDecode(token).cliniquenom);
-      if (jwtDecode(token).role == "admin") {
-        navigate("/admin");
-        window.location.reload();
-      } else if (jwtDecode(token).role == "medecin") {
-        navigate("/medecin");
-        window.location.reload();
-      } else if (jwtDecode(token).role == "superAdmin") {
-        navigate("/superadmin");
-        window.location.reload();
-      } else if (jwtDecode(token).role == "receptionniste") {
-        navigate("/receptionnist");
-        window.location.reload();
-      } else if (jwtDecode(token).role == "patient") {
-        navigate("/patient");
-        window.location.reload();
-      }
-    } catch (err) {
-      toast.error("Email ou mot de passe incorrect");
-    }
-  }; */
+
+    console.log(email ," ", password);
+  };
 
   return (
     <>
       <div className="w-full max-w-sm p-4 bg-white border border-white rounded-lg shadow-sm sm:p-6 md:p-8 dark:bg-white dark:border-white">
-        <form className="space-y-6" /* onSubmit={handleLogin} */>
+        <form className="space-y-6" onSubmit={handleLogin}>
           <h3 className="text-2xl font-medium text-gray-900 dark:text-black">
             Connectez-vous à votre compte
           </h3>
@@ -106,6 +83,18 @@ function Card() {
           >
             Se Connecter
           </button>
+
+          <div className="text-center mt-6">
+            <p className="text-sm text-gray-600">
+              Vous n'avez pas de compte ?
+              <Link
+                to="/signup"
+                className="text-blue-600 font-semibold hover:underline hover:text-blue-800 transition"
+              >
+                Créer un compte
+              </Link>
+            </p>
+          </div>
         </form>
       </div>
     </>

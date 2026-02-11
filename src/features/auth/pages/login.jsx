@@ -4,10 +4,7 @@ import Footer from "../components/footer";
 function Login() {
   return (
     <>
-      <div className="bg-custom-bg min-h-screen flex flex-col items-center justify-center pb-10">
-        <h1 className="text-7xl font-extrabold italic text-center text-white mb-10">
-          MEDFLOW
-        </h1>
+      <div className="min-h-screen flex items-center justify-center bg-gray-100">
         <Card />
       </div>
       <Footer color="bg-custom-bg"></Footer>
