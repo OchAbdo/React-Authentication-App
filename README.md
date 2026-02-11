@@ -47,7 +47,7 @@ The application uses **Axios** for HTTP requests and handles authentication usin
 
 ###  Clone the repository
 
-`git clone https://github.com/your-username/react-auth-app.git cd react-auth-app` 
+`git clone https://github.com/OchAbdo/React-Authentication-App.git cd react-auth-app` 
 
 ### Install dependencies
 
